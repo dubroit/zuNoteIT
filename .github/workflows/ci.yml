@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.24'
+          cache: false
+      - run: go vet ./...
+      - run: go test -race ./...
+
+  # Starts the real Windows build (tray version) and checks that it serves the
+  # page and can be told to quit. Informational: a CI machine may have no tray.
+  windows-smoke:
+    runs-on: windows-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.24'
+          cache: false
+      - name: Build
+        run: go build -trimpath -ldflags "-H=windowsgui" -o zunoteit.exe .
+      - name: Version prints into the terminal
+        shell: pwsh
+        run: |
+          $out = & .\zunoteit.exe --version | Out-String
+          Write-Host "output: $out"
+          if ($out -notmatch 'zunoteit') { throw "no version output" }
+      - name: Start, ask for the page, quit
+        shell: pwsh
+        run: |
+          Start-Process .\zunoteit.exe -ArgumentList '--no-browser','--port','18787'
+          Start-Sleep -Seconds 4
+          try { Invoke-WebRequest http://127.0.0.1:18787/ -UseBasicParsing | Out-Null } catch { Write-Host "page answered: $($_.Exception.Response.StatusCode.value__)" }
+          Get-Content "$env:APPDATA\zuNoteIT\zunoteit.log" -ErrorAction SilentlyContinue
+          .\zunoteit.exe --quit
+          Start-Sleep -Seconds 3
+          $left = Get-Process zunoteit -ErrorAction SilentlyContinue
+          if ($left) { $left | Stop-Process -Force; throw "the program did not exit after --quit (no tray window?)" }
+          Write-Host "exited cleanly"

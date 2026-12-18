@@ -1,0 +1,80 @@
+name: Release
+
+# Push a tag like v0.2.0 and this builds the programs for every platform and a
+# Windows installer, then attaches them all to a GitHub release.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.24'
+          cache: false
+      - run: go vet ./... && go test ./...
+      - name: Build
+        run: |
+          set -e
+          VERSION="${GITHUB_REF_NAME#v}"
+          # icon, description and manifest for the Windows exe, stamped with this version
+          python3 tools/genres.py --version "$VERSION"
+          mkdir -p dist
+          build() { GOOS=$1 GOARCH=$2 CGO_ENABLED=0 go build -trimpath -ldflags "$4 -X main.version=$VERSION" -o "dist/$3" .; }
+          build windows amd64 zunoteit-windows-amd64.exe "-H=windowsgui"
+          build windows arm64 zunoteit-windows-arm64.exe "-H=windowsgui"
+          build darwin  arm64 zunoteit-macos-arm64 "-s -w"
+          build darwin  amd64 zunoteit-macos-amd64 "-s -w"
+          build linux   amd64 zunoteit-linux-amd64 "-s -w"
+          build linux   arm64 zunoteit-linux-arm64 "-s -w"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  installer:
+    needs: build
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+      - name: Install Inno Setup
+        run: choco install innosetup -y --no-progress
+      - name: Build the installer
+        shell: pwsh
+        run: |
+          $version = "${{ github.ref_name }}".TrimStart('v')
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DMyAppVersion=$version" installer\zunoteit.iss
+          if ($LASTEXITCODE -ne 0) { throw "Inno Setup failed" }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: installer
+          path: installer/Output/zuNoteIT-Setup.exe
+
+  publish:
+    needs: [build, installer]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: release
+      - uses: actions/download-artifact@v4
+        with:
+          name: installer
+          path: release
+      - name: Checksums
+        run: cd release && sha256sum * > SHA256SUMS.txt
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: release/*
+          generate_release_notes: true

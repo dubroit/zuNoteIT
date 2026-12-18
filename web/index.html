@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#e8ecf1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12151c" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="zuNoteIT">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="{{MANIFEST}}">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css">
+<title>zuNoteIT</title>
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></symbol>
+  <symbol id="i-paste" viewBox="0 0 24 24"><rect x="5.5" y="5" width="13" height="16" rx="2.5"/><path d="M9.5 5V4a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v1M9 11h6M9 15h4"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13M10 11v5M14 11v5"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 16V5M7.5 9.5 12 5l4.5 4.5M5 19.5h14"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7.5a2 2 0 0 1 2-2H10l2 2.5h6.5a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1.2"/><rect x="14" y="4" width="6" height="6" rx="1.2"/><rect x="4" y="14" width="6" height="6" rx="1.2"/><path d="M14 14h2.5v2.5H14zM20 14v2.5M17 20h3.5M14 20v.01"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M7.5 3.5h6L18 8v11a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 19V5a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M13.5 3.5V8H18"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9.5" r="1.6"/><path d="m5 17 4.5-4.5 3 3 2.5-2.5L19 17"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="3.5" y="6" width="12" height="12" rx="2.5"/><path d="m15.5 10.5 5-2.5v8l-5-2.5"/></symbol>
+  <symbol id="i-audio" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></symbol>
+</svg>
+
+<div id="offline" class="offline" role="status" hidden></div>
+
+<header class="top">
+  <div class="brand">
+    <svg id="link" class="link" viewBox="0 0 56 24" aria-hidden="true">
+      <line class="wire" x1="16" y1="12" x2="40" y2="12"/>
+      <circle class="dot you" cx="12" cy="12" r="8"/>
+      <circle class="dot other" cx="44" cy="12" r="8"/>
+    </svg>
+    <span class="wordmark">zuNoteIT</span>
+  </div>
+  <p id="presence" class="presence" aria-live="polite"></p>
+  <div class="tools" id="tools" hidden>
+    <button class="btn quiet" id="qrToggle" type="button" aria-expanded="false" aria-controls="pair"><svg class="ic" aria-hidden="true"><use href="#i-qr"/></svg><span id="qrToggleText"></span></button>
+    <button class="btn quiet" id="openDir" type="button"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg><span data-i18n="openFolder"></span></button>
+  </div>
+  <select id="lang" class="lang" aria-label="Language">
+    <option value="en">English</option>
+    <option value="ru">Русский</option>
+    <option value="uk">Українська</option>
+  </select>
+</header>
+
+<main class="desk">
+
+  <section id="pair" class="pair" aria-labelledby="pairTitle" hidden>
+    <img id="qr" class="qr" alt="" width="176" height="176">
+    <div class="pair-text">
+      <h2 id="pairTitle" data-i18n="pairTitle"></h2>
+      <p data-i18n="pairText"></p>
+      <p class="url" id="pairUrl"></p>
+      <div class="pair-actions">
+        <select id="net" class="select" aria-label="Network" hidden></select>
+        <button class="btn" id="copyLink" type="button"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span data-i18n="copyLink"></span></button>
+      </div>
+      <p class="fine" data-i18n="pairNote"></p>
+    </div>
+  </section>
+
+  <section class="sheet" id="sheet" data-by="" aria-labelledby="noteTitle">
+    <div class="sheet-head">
+      <h2 id="noteTitle" data-i18n="note"></h2>
+      <p id="noteMeta" class="meta"></p>
+    </div>
+    <textarea id="note" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" data-i18n-ph="notePh"></textarea>
+    <div class="sheet-foot">
+      <button class="btn" id="copyBtn" type="button"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span data-i18n="copy"></span></button>
+      <button class="btn" id="pasteBtn" type="button" hidden><svg class="ic" aria-hidden="true"><use href="#i-paste"/></svg><span data-i18n="paste"></span></button>
+      <button class="btn quiet" id="clearBtn" type="button" data-i18n="clear"></button>
+      <span class="grow"></span>
+      <label class="check"><input type="checkbox" id="mono"><span data-i18n="mono"></span></label>
+    </div>
+  </section>
+
+  <section class="tray" id="tray" aria-labelledby="filesTitle">
+    <div class="tray-head">
+      <h2 id="filesTitle" data-i18n="files"></h2>
+      <span id="fileCount" class="count"></span>
+      <span class="grow"></span>
+      <button class="btn quiet" id="delAll" type="button" hidden data-i18n="deleteAll"></button>
+      <button class="btn primary send" id="sendBtn" type="button"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg><span data-i18n="send"></span></button>
+    </div>
+    <ul id="uploads" class="rows"></ul>
+    <ul id="list" class="rows"></ul>
+    <div id="empty" class="empty">
+      <p class="empty-title" data-i18n="emptyFiles"></p>
+      <p id="emptyHint"></p>
+    </div>
+  </section>
+
+</main>
+
+<input type="file" id="picker" multiple hidden>
+<div id="drop" class="drop" hidden><p data-i18n="dropHere"></p></div>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="/app.js"></script>
+</body>
+</html>

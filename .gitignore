@@ -1,0 +1,11 @@
+# build output
+/dist/
+/zunoteit
+/zunoteit.exe
+*.test
+# editor / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+/installer/Output/
