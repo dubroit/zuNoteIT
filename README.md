@@ -30,9 +30,8 @@ zuNoteIT is one small program. It starts a web server that is only reachable fro
 
 ## Quick start
 
-1. Download the build for your system from the [Releases](../../releases) page and run it.
+1. Download the build for your system from the [Releases](../../releases) page and run it. zuNoteIT is made for Windows and Linux.
    - **Windows:** run `zuNoteIT-Setup.exe`. The installer lets you pick the folder or drive and, if you like, start zuNoteIT with Windows. Prefer no installer? `zunoteit-windows-amd64.exe` is the same program and runs from any folder. zuNoteIT sits in the notification area (the tray). See [Windows tray](#windows-tray) below. If SmartScreen warns about an unknown publisher, choose *More info → Run anyway* (the files are not code-signed, see [SmartScreen and Defender warnings](#smartscreen-and-defender-warnings)). If Windows asks about the firewall, allow **private networks**.
-   - **macOS:** `chmod +x zunoteit-macos-arm64 && xattr -d com.apple.quarantine zunoteit-macos-arm64 && ./zunoteit-macos-arm64`
    - **Linux:** `chmod +x zunoteit-linux-amd64 && ./zunoteit-linux-amd64`
 2. A window opens with the QR code. Join the same Wi-Fi on your phone and scan it with the camera app.
 3. Optional: on the phone, use *Share → Add to Home Screen* so zuNoteIT opens like an app.
@@ -108,7 +107,7 @@ When you start a new download, Windows may show a blue **"Windows protected your
 | `--no-tray` | Windows only: run as a plain server, without the tray icon. |
 | `--quit` | Windows only: ask the running copy to exit. |
 
-Settings and the note live in `%AppData%\zuNoteIT` (Windows), `~/Library/Application Support/zuNoteIT` (macOS) or `~/.config/zuNoteIT` (Linux).
+Settings and the note live in `%AppData%\zuNoteIT` (Windows) or `~/.config/zuNoteIT` (Linux).
 
 ## Security model
 
@@ -172,7 +171,7 @@ To publish a release, push a tag such as `v0.2.0`. The workflow in `.github/work
 
 ## Ideas for later
 
-Optional HTTPS with a self-signed certificate, a `zunoteit.local` name so the address survives IP changes, server-side thumbnails, a menu bar icon on macOS, code signing for the Windows files, and syncing the system clipboard automatically. Contributions are welcome.
+Optional HTTPS with a self-signed certificate, a `zunoteit.local` name so the address survives IP changes, server-side thumbnails, code signing for the Windows files, and syncing the system clipboard automatically. Contributions are welcome.
 
 ## License
 
