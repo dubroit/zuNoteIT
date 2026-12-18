@@ -30,9 +30,8 @@ zuNoteIT это одна небольшая программа. Она запу�
 
 ## Быстрый старт
 
-1. Скачайте сборку для своей системы на странице [Releases](../../releases) и запустите.
+1. Скачайте сборку для своей системы на странице [Releases](../../releases) и запустите. zuNoteIT сделан для Windows и Linux.
    - **Windows:** запустите `zuNoteIT-Setup.exe`. Установщик даёт выбрать папку или диск и, по желанию, запускать zuNoteIT вместе с Windows. Не хотите установщик? `zunoteit-windows-amd64.exe` это та же программа, она запускается из любой папки. zuNoteIT живёт в области уведомлений (в трее), см. [Windows и трей](#windows-и-трей) ниже. Если SmartScreen предупредит о неизвестном издателе, выберите *Подробнее → Выполнить в любом случае* (файлы не подписаны цифровой подписью, см. [Предупреждения SmartScreen и Defender](#предупреждения-smartscreen-и-defender)). Если Windows спросит про брандмауэр, разрешите **частные сети**.
-   - **macOS:** `chmod +x zunoteit-macos-arm64 && xattr -d com.apple.quarantine zunoteit-macos-arm64 && ./zunoteit-macos-arm64`
    - **Linux:** `chmod +x zunoteit-linux-amd64 && ./zunoteit-linux-amd64`
 2. Откроется окно с QR-кодом. Подключите телефон к той же сети Wi-Fi и наведите на код камеру.
 3. По желанию: на телефоне *Поделиться → На экран «Домой»*, и zuNoteIT будет открываться как приложение.
@@ -108,7 +107,7 @@ iwr https://github.com/dubroit/zuNoteIT/releases/latest/download/zuNoteIT-Setup.
 | `--no-tray` | Только Windows: работать как обычный сервер, без значка в трее. |
 | `--quit` | Только Windows: попросить запущенную копию выйти. |
 
-Настройки и заметка лежат в `%AppData%\zuNoteIT` (Windows), `~/Library/Application Support/zuNoteIT` (macOS) или `~/.config/zuNoteIT` (Linux).
+Настройки и заметка лежат в `%AppData%\zuNoteIT` (Windows) или `~/.config/zuNoteIT` (Linux).
 
 ## Безопасность
 
@@ -172,7 +171,7 @@ GOOS=windows GOARCH=amd64 go build -ldflags "-H=windowsgui" -o zunoteit.exe .   
 
 ## Идеи на будущее
 
-Необязательный HTTPS с самоподписанным сертификатом, имя `zunoteit.local`, чтобы адрес переживал смену IP, миниатюры на сервере, значок в строке меню macOS, цифровая подпись файлов для Windows и автоматическая синхронизация системного буфера обмена. Pull request'ы приветствуются.
+Необязательный HTTPS с самоподписанным сертификатом, имя `zunoteit.local`, чтобы адрес переживал смену IP, миниатюры на сервере, цифровая подпись файлов для Windows и автоматическая синхронизация системного буфера обмена. Pull request'ы приветствуются.
 
 ## Лицензия
 
